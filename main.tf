@@ -51,7 +51,6 @@ module "eks" {
     eks-pod-identity-agent = {}
   }
 
-  # Small "system" node group so the cluster/karpenter can bootstrap
   eks_managed_node_groups = {
     system = {
       name           = "system"

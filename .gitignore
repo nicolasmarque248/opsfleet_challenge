@@ -13,3 +13,9 @@ crash.*.log
 
 # Local build artifacts
 **/.build/
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
