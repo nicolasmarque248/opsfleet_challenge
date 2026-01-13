@@ -52,7 +52,6 @@ resource "kubernetes_manifest" "nodepool_amd64_spot" {
             { key = "kubernetes.io/os",            operator = "In", values = ["linux"] },
             { key = "karpenter.sh/capacity-type",  operator = "In", values = ["spot"] },
 
-            # keep it sane for POC: common modern x86 families
             { key = "node.kubernetes.io/instance-type", operator = "In",
               values = ["m7i.large", "c7i.large", "m6i.large", "c6i.large", "t3.large"] }
           ]
@@ -100,7 +99,6 @@ resource "kubernetes_manifest" "nodepool_arm64_spot" {
             { key = "kubernetes.io/os",           operator = "In", values = ["linux"] },
             { key = "karpenter.sh/capacity-type", operator = "In", values = ["spot"] },
 
-            # Graviton families (examples)
             { key = "node.kubernetes.io/instance-type", operator = "In",
               values = ["m7g.large", "c7g.large", "t4g.large", "m6g.large", "c6g.large"] }
           ]

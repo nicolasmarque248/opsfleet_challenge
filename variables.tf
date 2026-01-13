@@ -10,7 +10,7 @@ variable "cluster_name" {
 
 variable "kubernetes_version" {
   type    = string
-  default = "1.34" # latest available in standard support per AWS docs
+  default = "1.34"
 }
 
 variable "tags" {
@@ -22,13 +22,11 @@ variable "tags" {
   }
 }
 
-# Karpenter
 variable "karpenter_version" {
   type    = string
   default = "1.8.3"
 }
 
-# VPC CIDR
 variable "vpc_cidr" {
   type    = string
   default = "10.0.0.0/16"

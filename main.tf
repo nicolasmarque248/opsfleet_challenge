@@ -16,7 +16,6 @@ module "vpc" {
   enable_nat_gateway = true
   single_nat_gateway = true
 
-  # Karpenter discovery tags (Karpenter discovers subnets/SGs via tags)
   private_subnet_tags = {
     "karpenter.sh/discovery" = var.cluster_name
   }
@@ -38,12 +37,10 @@ module "eks" {
   vpc_id     = module.vpc.vpc_id
   subnet_ids = module.vpc.private_subnets
 
-  # makes auth simpler for POC; tighten later
   cluster_endpoint_public_access = true
 
   enable_cluster_creator_admin_permissions = true
 
-  # EKS Addons (recommended basics)
   cluster_addons = {
     coredns                = {}
     kube-proxy             = {}
